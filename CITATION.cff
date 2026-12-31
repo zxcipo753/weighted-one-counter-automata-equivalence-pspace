@@ -1,0 +1,21 @@
+cff-version: "1.2.0"
+message: "Please cite this release if you use the manuscript or the verification script."
+type: software
+title: "Equivalence of Weighted One-Counter Automata"
+authors:
+  - given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    family-names: "Peng"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: "Peiwei"
+    family-names: "Wu"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.0.0"
+date-released: "2026-12-31"
+license: CC-BY-4.0
+keywords:
+  - one-counter automata
+  - equivalence
+  - algebraic series
+  - unambiguous grammars
+  - PSPACE

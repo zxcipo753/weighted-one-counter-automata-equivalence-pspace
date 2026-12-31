@@ -1,0 +1,31 @@
+# Equivalence of Weighted One-Counter Automata
+
+Qian Peng and Peiwei Wu · v1.0.0 · December 31, 2026
+
+The manuscript proves a singly exponential distinguishing-word bound over any field. It gives a polynomial-space equivalence algorithm for binary rational weights and for unambiguous one-counter automata and their explicit grammar presentations. Silent transitions are allowed when each word has finitely many successful paths before cancellation.
+
+For language equivalence, undecidability starts at ambiguity two. Equivalence of general unambiguous context-free grammars remains open.
+
+## Build the paper
+
+With a current TeX Live or MacTeX installation, run the following command twice in the directory containing `main.tex` to resolve references.
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+The source includes all proofs and the bibliography. No external figures, bibliography processor, or input files are needed.
+
+## Run the exact checks
+
+Use Python 3.9 or newer in the same directory. The script uses only the standard library.
+
+```sh
+python3 -I -B -W error verify.py
+```
+
+The eleven tests exercise the parameter bounds, factor graphs, real-time and silent transitions, singular specialization, characteristic-two deformation, gap coefficients, marked powers, grammar conversion, modular powering, and ambiguity reduction. A successful run ends with `PASS: 11/11 exact tests completed.` These finite checks complement the general proofs in the paper.
+
+## Citation and license
+
+See `CITATION.cff` for citation details. The manuscript and verifier are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The full terms appear in `LICENSE`.
