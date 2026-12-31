@@ -1140,9 +1140,18 @@ example at every scale. For another limitation of series methods for
 unambiguous grammars see Makarov~\cite{Makarov}. The equivalence problem
 for general UCFGs remains open.
 
+\section*{Formalization}
+
+A companion Lean~4 archive (\texttt{weighted-\allowbreak one-\allowbreak counter-\allowbreak automata-\allowbreak equivalence-\allowbreak pspace-\allowbreak lean4-\allowbreak v101.tar.gz}) formalizes Theorems~\ref{thm:main} and~\ref{thm:gaps}, Corollary~\ref{cor:ambiguity}, and Lemmas~\ref{lem:context}, \ref{lem:quotient}, and~\ref{lem:order}. Because the archive uses a flat layout containing its own \texttt{README.md} and \texttt{SCOPE.md}, extract it into a fresh subdirectory and run the read-only verification command there (passing the \texttt{logs} and \texttt{Woca.ndjson.xz} arguments to \texttt{audit.py}):
+\begin{quote}\scriptsize\ttfamily
+mkdir -p lean4\\
+tar -xzf weighted-one-counter-automata-equivalence-pspace-lean4-v101.tar.gz -C lean4\\
+(cd lean4 \&\& sha256sum -c SHA256SUMS \&\& python3 -W error -IB audit.py logs Woca.ndjson.xz)
+\end{quote}
+
 \section*{Author contributions and disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 

@@ -1,14 +1,35 @@
 {
   "title": "Equivalence of Weighted One-Counter Automata",
-  "description": "We establish a deterministic polynomial-space (PSPACE) decision procedure and a singly exponential distinguishing word bound for the equivalence of general field-weighted one-counter automata, including silent epsilon-transitions without counter-determinacy, together with the matching undecidability cutoff at ambiguity at least two.",
+  "description": "We establish a deterministic polynomial-space (PSPACE) decision procedure and a singly exponential distinguishing word bound for the equivalence of general field-weighted one-counter automata, including silent epsilon-transitions without counter-determinacy, together with the matching undecidability cutoff at ambiguity at least two. The companion Lean 4 archive formalizes Theorems 1 and 6, Corollary 2, and Lemmas 3, 4, and 5.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-31",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "cc-by-4.0",
   "creators": [
-    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
-    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
   ],
-  "keywords": ["one-counter automata", "weighted automata", "equivalence problem", "unambiguous automata", "PSPACE", "algebraic series"]
+  "keywords": [
+    "one-counter automata",
+    "weighted automata",
+    "equivalence problem",
+    "unambiguous automata",
+    "PSPACE",
+    "algebraic series"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/weighted-one-counter-automata-equivalence-pspace",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
 }

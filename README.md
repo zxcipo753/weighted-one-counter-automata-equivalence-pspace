@@ -1,6 +1,6 @@
 # Equivalence of Weighted One-Counter Automata
 
-Qian Peng and Peiwei Wu · v1.0.0 · December 31, 2026
+Qian Peng and Peiwei Wu · v1.0.1 · December 31, 2026
 
 The manuscript proves a singly exponential distinguishing-word bound over any field. It gives a polynomial-space equivalence algorithm for binary rational weights and for unambiguous one-counter automata and their explicit grammar presentations. Silent transitions are allowed when each word has finitely many successful paths before cancellation.
 
@@ -25,6 +25,16 @@ python3 -I -B -W error verify.py
 ```
 
 The eleven tests exercise the parameter bounds, factor graphs, real-time and silent transitions, singular specialization, characteristic-two deformation, gap coefficients, marked powers, grammar conversion, modular powering, and ambiguity reduction. A successful run ends with `PASS: 11/11 exact tests completed.` These finite checks complement the general proofs in the paper.
+
+## Formalization in Lean 4
+
+The companion archive `weighted-one-counter-automata-equivalence-pspace-lean4-v101.tar.gz` formalizes Theorems 1 and 6, Corollary 2, and Lemmas 3, 4, and 5.
+
+Because the archive uses a flat layout containing its own `README.md` and `SCOPE.md`, unpack it into a dedicated subdirectory to avoid overwriting files in this repository, and pass the `logs` and `Woca.ndjson.xz` arguments to `audit.py` for read-only verification:
+
+```sh
+mkdir -p lean4 && tar -xzf weighted-one-counter-automata-equivalence-pspace-lean4-v101.tar.gz -C lean4 && (cd lean4 && sha256sum -c SHA256SUMS && python3 -W error -IB audit.py logs Woca.ndjson.xz)
+```
 
 ## Citation and license
 
