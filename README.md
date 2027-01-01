@@ -1,6 +1,6 @@
 # Equivalence of Weighted One-Counter Automata
 
-Qian Peng and Peiwei Wu · v1.0.1 · December 31, 2026
+Qian Peng and Peiwei Wu · v1.0.2 · December 31, 2026
 
 The manuscript proves a singly exponential distinguishing-word bound over any field. It gives a polynomial-space equivalence algorithm for binary rational weights and for unambiguous one-counter automata and their explicit grammar presentations. Silent transitions are allowed when each word has finitely many successful paths before cancellation.
 
@@ -39,3 +39,7 @@ mkdir -p lean4 && tar -xzf weighted-one-counter-automata-equivalence-pspace-lean
 ## Citation and license
 
 See `CITATION.cff` for citation details. The manuscript and verifier are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The full terms appear in `LICENSE`.
+
+## Author contributions and disclosure
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

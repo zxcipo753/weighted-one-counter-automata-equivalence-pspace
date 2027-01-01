@@ -1,10 +1,10 @@
 {
   "title": "Equivalence of Weighted One-Counter Automata",
-  "description": "We establish a deterministic polynomial-space (PSPACE) decision procedure and a singly exponential distinguishing word bound for the equivalence of general field-weighted one-counter automata, including silent epsilon-transitions without counter-determinacy, together with the matching undecidability cutoff at ambiguity at least two. The companion Lean 4 archive formalizes Theorems 1 and 6, Corollary 2, and Lemmas 3, 4, and 5.",
+  "description": "<p>First released on 2026-12-31 (v1 DOI: 10.5281/zenodo.25850847).</p><p>We establish a singly exponential distinguishing-word bound for weighted one-counter automata over arbitrary fields, decidability of series equivalence over every effective field, and a deterministic polynomial-space (PSPACE) decision procedure for binary rational weights. Counter-determinacy is unnecessary. Silent transitions are allowed provided each word has finitely many successful paths before cancellation. Language equivalence is in PSPACE for unambiguous one-counter automata and their explicit grammar presentations, and is undecidable already at ambiguity two.</p><p>The companion Lean 4 archive formalizes Theorems 1 and 6, Corollary 2, and Lemmas 3, 4, and 5.</p>",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-31",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -14,6 +14,13 @@
     {
       "name": "Wu, Peiwei",
       "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
     }
   ],
   "keywords": [
@@ -26,9 +33,14 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25850847",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/weighted-one-counter-automata-equivalence-pspace",
-      "scheme": "url",
       "relation": "isSupplementedBy",
+      "scheme": "url",
       "resource_type": "software"
     }
   ]
