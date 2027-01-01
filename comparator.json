@@ -1,0 +1,19 @@
+{
+  "challenge_module": "WocaChallenge",
+  "solution_module": "WocaSolution",
+  "theorem_names": [
+    "Woca.Space.uniform_rational",
+    "Woca.Space.uniform_unambiguous",
+    "Woca.Machine.realtime_bound",
+    "Woca.Machine.silent_bound",
+    "Woca.Acceptor.silent_witness",
+    "Woca.Acceptor.grammar_witness",
+    "Woca.Counter.ambiguity_two",
+    "Woca.Counter.grammar_ambiguity_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

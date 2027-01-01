@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: "Equivalence of Weighted One-Counter Automata"
+  description: "Given field-weighted one-counter automata with finitely many successful paths per word before cancellation (covering both real-time automata and silent automata with epsilon transitions), WocaChallenge formalizes a singly exponential shortest distinguishing word bound for weighted equivalence over an arbitrary field together with a binary decider using polynomially bounded persistent registers for pointwise silent-series equality over Q. For unambiguous Boolean acceptors and indexed one-counter grammars (with ZeroEnd required on supplied grammars), it establishes an analogous polynomially bounded persistent-register equivalence/universality decider, whereas for every fixed natural c >= 2, language equivalence and universality under an at-most-c paths/trees-per-word promise are undecidable already for real-time acceptors and corresponding indexed grammars (while equality of rational counting series remains decidable under finite success)."
+  url: https://github.com/zxcipo753/weighted-one-counter-automata-equivalence-pspace
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: "MIT covers this Lean 4 repository snapshot; the Zenodo preprint retains Creative Commons Attribution 4.0 International (CC BY 4.0)."
+
+classification:
+  arxiv: [cs.FL, cs.CC, cs.LO]
+  msc2020: ["68Q45", "68Q15", "68Q17", "03D05"]
+
+sources:
+  - type: paper
+    title: "Equivalence of Weighted One-Counter Automata"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25850847"
+    location: "Zenodo v1.0.1, 31 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Concept DOI 10.5281/zenodo.25850846. Upstream manuscript main.tex at repository https://github.com/zxcipo753/weighted-one-counter-automata-equivalence-pspace commit f26eab3a3ffb466f231198412b5043ddf3269dd1; this Palomar submission snapshot packages standalone WocaChallenge.lean alongside Woca/ and WocaSolution.lean."
+  - type: paper
+    title: "Equivalence of deterministic one-counter automata is NL-complete"
+    authors: [Stanislav Böhm, Stefan Göller, Petr Jančar]
+    id: "arXiv:1301.2181"
+    location: "STOC 2013"
+    relationship: background
+    note: "Deterministic one-counter complexity threshold contrasted with finite-ambiguity and unambiguous models."
+  - type: paper
+    title: "Multiplicity problems on algebraic series and context-free grammars"
+    authors: [Nikhil Balaji, Lorenzo Clemente, Klára Nosan, Mahsa Shirmohammadi, James Worrell]
+    id: "arXiv:2304.14145"
+    location: "LICS 2023"
+    relationship: background
+    note: "Weighted algebraic series equivalence and finite-ambiguity context."
+  - type: paper
+    title: "Weighted one-deterministic-counter automata"
+    authors: [Prince Mathew, Vincent Penelle, Prakash Saivasan, A. V. Sreejith]
+    id: "arXiv:2301.13456"
+    location: "FSTTCS 2023, LIPIcs 284"
+    relationship: background
+    note: "Counter-determinacy model directly contrasted with general finite-success equivalence."
+  - type: paper
+    title: "Certified decision procedures for two-counter machines"
+    authors: [Andrej Dudenhefner]
+    id: "doi:10.4230/LIPIcs.FSCD.2022.16"
+    location: "FSCD 2022, LIPIcs 228"
+    relationship: background
+    note: "Minsky-machine encoding background relevant to c >= 2 undecidability lower bounds."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: "Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting."
+
+review:
+  status: agent-reviewed
+  notes: "Compiled and checked on Linux Lean 4.35.0 via lake --wfail build, lake comparator comparator.json, and con-ron --verified, alongside an independent editorial pre-audit against the cited manuscript and formalization metadata contract prior to remote branch publication."
+
+scope:
+  included: "WocaChallenge declares eight theorem targets corresponding to parts of Theorems 1-2 and Corollary 2 of the manuscript: Woca.Space.uniform_rational, Woca.Space.uniform_unambiguous, Woca.Machine.realtime_bound, Woca.Machine.silent_bound, Woca.Acceptor.silent_witness, Woca.Acceptor.grammar_witness, Woca.Counter.ambiguity_two, and Woca.Counter.grammar_ambiguity_two. Supporting round-trip codecs, search packers, checker safety lemmas, and width/size arithmetic helpers used by those statements are proved directly inside WocaChallenge."
+  conventions: "Machine represents weighted one-counter automata over an arbitrary Field F (specialized to Q in uniform_rational) with finite ordered alphabets, finite state/edge sets, decidable state equality, and down-at-zero disabled. FiniteSuccess enforces finitely many nonzero successful paths per word before cancellation, so cancellation cannot mask infinite support. Binary.Decides verifies returned Boolean agreement with the bounded 2^k tick search over polynomially bounded persistent registers (fixing the genuine compare search, without formalizing a uniform Turing-machine binary-tape encoding of initialization, decoding, or table lookup). Witness targets Woca.Acceptor.silent_witness and Woca.Acceptor.grammar_witness use b = p (covering drained generated trees for grammar_witness), while uniform_unambiguous requires ZeroEnd on supplied grammars. In Counter lower bounds, a fixed finite control precedes an n-symbol loading prefix using inner none consuming letters wrapped by some in reading, so a general encoded-pair decider would decide the effectively enumerable family."
+  excluded: "Excluded from WocaChallenge comparator coverage: decidability of series equivalence over arbitrary effective fields (a manuscript consequence beyond the Q specialization in uniform_rational), full deterministic Turing-machine binary-tape PSPACE reductions, Lemmas 3-5 (context criterion, silent quotient, branching-order monomial bounds), Theorem 6 (general quadratic systems, test matrices, gap counts, nonzero profiles, cutoffs, and profile vanishing), supplied-tree witness variants, sharper b = 1 language witness bounds, the algebraic-series criterion, path/tree bijection and normalization, path caps, scaled matrix identities, modulus completeness and time bounds, general CFG consequences, and the stack example. All additional proved theorems in the standalone archive reside in WocaSolution / Woca/."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - "Woca.Space.uniform_rational and Woca.Space.uniform_unambiguous certify Boolean correctness of a fixed comparison search with polynomially bounded persistent registers (Binary.Decides with polynomial width) rather than a uniform binary-tape PSPACE Turing-machine complexity reduction or a PSPACE-hardness lower bound."
+  - "Arbitrary effective-field decidability (a manuscript consequence of the field witness bounds), Theorem 6 (quadratic test-matrix cutoffs and profile vanishing), and Lemmas 3-5 are not declared in comparator.json."
+  - "Witness separation for supplied grammars with ZeroEnd vs drained generated grammars differs: Woca.Acceptor.grammar_witness covers drained trees at b = p while uniform_unambiguous covers supplied trees assuming ZeroEnd."
